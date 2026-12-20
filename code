@@ -1,0 +1,73 @@
+#include <iostream>
+#include <vector>
+#include <cstdlib>
+using namespace std;
+
+int main() {
+    int size = 10;
+    int playerX = 0, playerY = 0;
+    int goalX = 7, goalY = 5;
+    int moves = 0;
+    string message = "";
+
+    while (true) {
+        vector<vector<char>> grid(size, vector<char>(size, '.'));
+        grid[goalY][goalX] = 'G';
+        grid[playerY][playerX] = '@';
+
+        #ifdef _WIN32
+            system("cls");
+        #else
+            system("clear");
+        #endif
+
+        cout << "PixelForge\n\n";
+        for (int i = 0; i < size; i++) {
+            for (int j = 0; j < size; j++) {
+                cout << grid[i][j] << " ";
+            }
+            cout << endl;
+        }
+        cout << "\nMoves: " << moves << endl;
+        if (message != "") {
+            cout << message << endl;
+            message = "";
+        }
+
+        if (playerX == goalX && playerY == goalY) {
+            cout << "\nYou win! You reached G in " << moves << " moves." << endl;
+            break;
+        }
+
+        char key;
+        cout << "Move (w/a/s/d, q to quit): ";
+        cin >> key;
+
+        if (key == 'q') {
+            break;
+        }
+
+        int newX = playerX;
+        int newY = playerY;
+
+        if (key == 'w') newY--;
+        else if (key == 's') newY++;
+        else if (key == 'a') newX--;
+        else if (key == 'd') newX++;
+        else {
+            message = "Wrong key, use w/a/s/d";
+            continue;
+        }
+
+        if (newX < 0 || newX >= size || newY < 0 || newY >= size) {
+            message = "Can't go there, that's the edge!";
+            continue;
+        }
+
+        playerX = newX;
+        playerY = newY;
+        moves++;
+    }
+
+    return 0;
+}
