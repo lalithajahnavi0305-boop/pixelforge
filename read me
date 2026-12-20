@@ -1,0 +1,15 @@
+# PixelForge: A Terminal 2D Game
+
+A turn-based 2D grid game in C++.
+
+## Controls
+w = up, a = left, s = down, d = right (press Enter after each key)
+q = quit
+
+## Goal
+Move the player (@) to the goal tile (G) in as few moves as you can.
+You can't walk off the edge of the grid.
+
+## Run
+g++ main.cpp -o pixelforge
+./pixelforge
